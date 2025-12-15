@@ -9,7 +9,7 @@ class UserMapper {
       role: List<String>.from(map['roles'])
           .map((role) => role.toString())
           .toList(),
-      token: map['token'],
+      token: map['token'] ?? '',
     );
   }
 }

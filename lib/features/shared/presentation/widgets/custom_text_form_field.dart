@@ -8,6 +8,7 @@ class CustomTextFormField extends StatelessWidget {
   final TextInputType? keyboardType;
   final Function(String)? onChanged;
   final String? Function(String?)? validator;
+  final void Function(String)? onFieldSubmitted;
 
   const CustomTextFormField({
     super.key,
@@ -18,6 +19,7 @@ class CustomTextFormField extends StatelessWidget {
     this.keyboardType = TextInputType.text,
     this.onChanged,
     this.validator,
+    this.onFieldSubmitted,
   });
 
   @override
@@ -49,6 +51,7 @@ class CustomTextFormField extends StatelessWidget {
         validator: validator,
         obscureText: obscureText,
         keyboardType: keyboardType,
+        onFieldSubmitted: onFieldSubmitted,
         style: const TextStyle(fontSize: 20, color: Colors.black54),
         decoration: InputDecoration(
           floatingLabelStyle: const TextStyle(
@@ -56,9 +59,9 @@ class CustomTextFormField extends StatelessWidget {
           enabledBorder: border,
           focusedBorder: border,
           errorBorder: border.copyWith(
-              borderSide: BorderSide(color: Colors.transparent)),
+              borderSide: const BorderSide(color: Colors.transparent)),
           focusedErrorBorder: border.copyWith(
-              borderSide: BorderSide(color: Colors.transparent)),
+              borderSide: const BorderSide(color: Colors.transparent)),
           isDense: true,
           label: label != null ? Text(label!) : null,
           hintText: hint,

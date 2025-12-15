@@ -101,6 +101,9 @@ class _LoginForm extends ConsumerWidget {
                     errorMessage: loginForm.isFormPosted
                         ? loginForm.password.errorMessage
                         : null,
+                    onFieldSubmitted: (_) {
+                      ref.read(loginFormProvider.notifier).onFormSubmit();
+                    },
                   ),
                 ],
               ),

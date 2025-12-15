@@ -33,6 +33,11 @@ final goRouterProvider = Provider<GoRouter>((ref) {
           path: '/',
           builder: (context, state) => const ProductsScreen(),
         ),
+        GoRoute(
+          path: '/product/:id',
+          builder: (context, state) => ProductScreen(
+              productId: state.pathParameters['id'] ?? 'no-product-id'),
+        ),
       ],
       redirect: (context, state) {
         final isGoingTo = state.matchedLocation;
