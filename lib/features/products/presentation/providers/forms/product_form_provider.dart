@@ -129,6 +129,12 @@ class ProductFormNotifier extends StateNotifier<ProductFormState> {
     );
   }
 
+  void updateProductImage(String image) {
+    state = state.copyWith(
+      images: [...state.images, image],
+    );
+  }
+
   void onTitleChanged(String value) {
     state = state.copyWith(
       title: Title.dirty(value),

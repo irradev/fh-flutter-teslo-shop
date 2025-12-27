@@ -15,6 +15,36 @@ class ProductsDataSourceImpl implements ProductsDataSource {
           'Content-Type': 'application/json'
         }));
 
+  Future<String> _uploadImage(String path) async {
+    try {
+      final fileName = path.split('/').last;
+      final FormData formData = FormData.fromMap({
+        'file': MultipartFile.fromFileSync(path, filename: fileName),
+      });
+
+      final response = await dio.post('/files/product', data: formData);
+      return response.data['image'];
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  Future<List<String>> _uploadImages(List<String> images) async {
+    final photosToUpload =
+        images.where((image) => image.contains('/')).toList();
+    final photosToIgnore =
+        images.where((image) => !image.contains('/')).toList();
+
+    if (photosToUpload.isEmpty) return images;
+
+    final List<Future<String>> uploadJob =
+        photosToUpload.map(_uploadImage).toList();
+
+    final newImages = await Future.wait(uploadJob);
+
+    return [...photosToIgnore, ...newImages];
+  }
+
   @override
   Future<List<Product>> getProductsByPage(
       {int limit = 10, int offset = 0}) async {
@@ -60,6 +90,10 @@ class ProductsDataSourceImpl implements ProductsDataSource {
           productId == null ? '/products' : '/products/$productId';
 
       productLike.remove('id');
+      productLike['images'] =
+          await _uploadImages(productLike['images'] as List<String>);
+
+      // throw Exception('Temporaly disabled');
 
       final response = await dio.request(
         url,
